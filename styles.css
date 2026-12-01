@@ -1,0 +1,157 @@
+:focus-visible {
+  outline: 3px solid #fff0b4;
+  outline-offset: 4px;
+}
+
+.btn,
+.testi__arrow,
+.testi__dots button,
+.socials a,
+.video-frame {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn {
+  position: relative;
+  overflow: hidden;
+  transition: transform 220ms cubic-bezier(.2, .8, .2, 1), box-shadow 220ms ease, filter 220ms ease;
+}
+
+.btn::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, .48) 48%, transparent 76%);
+  content: "";
+  transform: translateX(-130%);
+  transition: transform 550ms ease;
+  pointer-events: none;
+}
+
+.btn:hover::after,
+.btn:focus-visible::after {
+  transform: translateX(130%);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(.98);
+}
+
+.card,
+.plan,
+.testi__card,
+.stat,
+.video-frame {
+  transition: transform 260ms ease, box-shadow 260ms ease, border-color 260ms ease;
+}
+
+.card:hover,
+.plan:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, .48), 0 0 24px rgba(233, 182, 64, .16);
+}
+
+.testi__card:hover {
+  transform: translateY(-4px);
+}
+
+.stat:hover {
+  transform: translateY(-3px);
+}
+
+.video-frame:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 68px rgba(0, 0, 0, .76), 0 0 24px rgba(201, 162, 74, .2);
+}
+
+.testi__arrow:hover {
+  transform: scale(1.08);
+}
+
+.testi__dots button {
+  transition: width 180ms ease, background-color 180ms ease, transform 180ms ease;
+}
+
+.testi__dots button:hover {
+  transform: scale(1.2);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition: opacity 650ms ease, transform 650ms cubic-bezier(.2, .7, .2, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+.card.reveal.is-visible:hover,
+.plan.reveal.is-visible:hover {
+  transform: translateY(-6px);
+}
+
+.testi__card.reveal.is-visible:hover {
+  transform: translateY(-4px);
+}
+
+.stat.reveal.is-visible:hover {
+  transform: translateY(-3px);
+}
+
+@media (max-width: 760px) {
+  .countdown {
+    padding-top: 38px;
+  }
+
+  .timer {
+    width: min(100%, 440px);
+    gap: clamp(6px, 2vw, 12px);
+    margin-inline: auto;
+  }
+
+  .timer__cell {
+    width: auto;
+    min-width: 0;
+    flex: 1 1 0;
+    padding-inline: 2px;
+  }
+
+  .timer__num {
+    font-size: clamp(28px, 9vw, 42px);
+  }
+
+  .timer__lbl {
+    letter-spacing: .12em;
+    font-size: clamp(8px, 2.4vw, 11px);
+  }
+
+  .eyebrow {
+    letter-spacing: .2em;
+  }
+
+  .testi__card {
+    width: 100%;
+  }
+
+  .plan:hover,
+  .card:hover {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
