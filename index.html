@@ -567,10 +567,6 @@
     background:transparent;cursor:pointer;
   }
   .testi__play-button img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-  .testi__ava video{
-    position:absolute;inset:4px;width:auto;height:auto;
-    border-radius:50%;object-fit:cover;
-  }
   .testi__ava .play{
     position:absolute;left:50%;top:50%;width:42px;height:42px;
     border-radius:50%;transform:translate(-50%,-50%);
@@ -597,6 +593,42 @@
     width:8px;height:8px;border-radius:50%;border:0;background:#4a4a4a;cursor:pointer;padding:0;
   }
   .testi__dots button[aria-current="true"]{background:#e6bd5c;width:22px;border-radius:5px}
+  .testi-modal{
+    position:fixed;inset:0;z-index:1000;
+    display:grid;place-items:center;padding:20px;
+    background:rgba(0,0,0,.82);backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+  }
+  .testi-modal__dialog{
+    position:relative;width:min(560px,100%);max-height:92vh;overflow:auto;
+    padding:22px;border:1px solid transparent;border-radius:14px;
+    background:linear-gradient(#080808,#080808) padding-box,
+      linear-gradient(110deg,#bf953f 0%,#fcf6ba 25%,#b38728 50%,#fbf5b7 75%,#aa771c 100%) border-box;
+    box-shadow:0 28px 90px rgba(0,0,0,.8),0 0 42px rgba(201,162,74,.16);
+  }
+  .testi-modal__header{
+    display:flex;align-items:center;justify-content:center;
+    min-height:40px;margin-bottom:16px;padding:0 44px;
+  }
+  .testi-modal__header h3{
+    margin:0;color:#e9c464;font-family:'Anton',Impact,sans-serif;
+    font-size:clamp(21px,3vw,28px);text-align:center;
+  }
+  .testi-modal__close{
+    position:absolute;top:16px;right:16px;
+    display:grid;place-items:center;width:40px;height:40px;padding:0;
+    border:1px solid rgba(201,162,74,.75);border-radius:50%;
+    background:#101010;color:#ffe08a;cursor:pointer;
+  }
+  .testi-modal__close:hover,.testi-modal__close:focus-visible{
+    background:rgba(201,162,74,.16);outline:2px solid rgba(255,224,138,.7);outline-offset:2px;
+  }
+  .testi-modal__close svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+  .testi-modal__video{
+    display:block;width:auto;height:min(70vh,680px);max-width:100%;
+    aspect-ratio:9/16;margin:0 auto;border:1px solid rgba(201,162,74,.5);
+    border-radius:8px;background:#000;object-fit:contain;
+  }
 
   /* ============ 13 · FOOTER ============ */
   footer{
@@ -644,6 +676,10 @@
     .testi__arrow{display:grid;width:40px;height:40px}
     .testi__track{grid-template-columns:minmax(0,1fr)}
     .testi__card p{min-height:0}
+    .testi-modal{padding:14px}
+    .testi-modal__dialog{padding:16px;border-radius:12px}
+    .testi-modal__close{top:12px;right:12px}
+    .testi-modal__video{height:min(68vh,620px)}
     .btn{padding:14px 28px}
     .fecha__center{padding:44px 18px}
   }
@@ -916,24 +952,11 @@
       <div class="testi__track" id="track" :key="activeTestimonial">
         <article class="testi__card" v-for="testimonial in visibleTestimonials" :key="testimonial.name">
           <div class="testi__ava">
-            <video
-              v-if="playingTestimonial === testimonial.name"
-              ref="testimonialVideo"
-              :src="testimonial.video"
-              :poster="testimonial.image"
-              controls
-              autoplay
-              playsinline
-              preload="metadata"
-              controlslist="nodownload"
-              :aria-label="'Video de ' + testimonial.name"
-              @ended="stopTestimonial(testimonial.name)"></video>
             <button
-              v-else
               class="testi__play-button"
               type="button"
               :aria-label="'Reproducir testimonio en video de ' + testimonial.name"
-              @click="playTestimonial(testimonial.name)">
+              @click="playTestimonial(testimonial.name, $event)">
               <img :src="testimonial.image" alt="">
               <span class="play" aria-hidden="true"></span>
             </button>
@@ -953,6 +976,33 @@
     </div>
   </div>
 </section>
+
+<div
+  v-if="activeVideoTestimonial"
+  class="testi-modal"
+  @click.self="closeTestimonial"
+  @keydown.esc.stop.prevent="closeTestimonial">
+  <div class="testi-modal__dialog" role="dialog" aria-modal="true" aria-labelledby="testi-modal-title">
+    <div class="testi-modal__header">
+      <h3 id="testi-modal-title">Testimonio de {{ activeVideoTestimonial.name }}</h3>
+      <button ref="modalCloseButton" class="testi-modal__close" type="button" aria-label="Cerrar video" @click="closeTestimonial">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <video
+      ref="testimonialVideo"
+      class="testi-modal__video"
+      :src="activeVideoTestimonial.video"
+      :poster="activeVideoTestimonial.image"
+      controls
+      autoplay
+      playsinline
+      preload="metadata"
+      controlslist="nodownload"
+      :aria-label="'Video de ' + activeVideoTestimonial.name"
+      @ended="stopTestimonial(activeVideoTestimonial.name)"></video>
+  </div>
+</div>
 
 <!-- ============ 14 · FOOTER ============ -->
 <footer>

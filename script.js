@@ -44,6 +44,10 @@ createApp({
     const isMobile = Vue.ref(window.matchMedia('(max-width:760px)').matches);
     const playingTestimonial = Vue.ref(null);
     const testimonialVideo = Vue.ref(null);
+    const modalCloseButton = Vue.ref(null);
+    const activeVideoTestimonial = Vue.computed(() =>
+      testimonials.find((testimonial) => testimonial.name === playingTestimonial.value) || null
+    );
     const visibleTestimonials = Vue.computed(() => {
       const visibleCount = isMobile.value ? 1 : 3;
       return Array.from({ length: visibleCount }, (_, offset) =>
@@ -53,6 +57,7 @@ createApp({
     let countdownTimer;
     let resizeQuery;
     let revealObserver;
+    let testimonialTrigger = null;
 
     function updateCountdown() {
       const remaining = Math.max(0, eventDate - Date.now());
@@ -64,21 +69,22 @@ createApp({
     }
 
     function moveTestimonial(step) {
+      closeTestimonial();
       activeTestimonial.value = (activeTestimonial.value + step + testimonials.length) % testimonials.length;
-      playingTestimonial.value = null;
     }
 
     function selectTestimonial(index) {
+      closeTestimonial();
       activeTestimonial.value = index;
-      playingTestimonial.value = null;
     }
 
-    function playTestimonial(name) {
+    function playTestimonial(name, event) {
+      testimonialTrigger = event.currentTarget;
       playingTestimonial.value = name;
       Vue.nextTick(() => {
-        const video = Array.isArray(testimonialVideo.value)
-          ? testimonialVideo.value[0]
-          : testimonialVideo.value;
+        if (playingTestimonial.value !== name) return;
+        if (modalCloseButton.value) modalCloseButton.value.focus();
+        const video = testimonialVideo.value;
         if (!video) return;
         video.play().catch((error) => {
           if (error && error.name === 'AbortError') return;
@@ -87,10 +93,18 @@ createApp({
       });
     }
 
+    function closeTestimonial() {
+      if (testimonialVideo.value) testimonialVideo.value.pause();
+      const trigger = testimonialTrigger;
+      testimonialTrigger = null;
+      playingTestimonial.value = null;
+      Vue.nextTick(() => {
+        if (trigger && trigger.isConnected) trigger.focus();
+      });
+    }
+
     function stopTestimonial(name) {
-      if (playingTestimonial.value === name) {
-        playingTestimonial.value = null;
-      }
+      if (playingTestimonial.value === name) closeTestimonial();
     }
 
     function updateViewport(event) {
@@ -144,8 +158,11 @@ createApp({
 
     return {
       activeTestimonial,
+      activeVideoTestimonial,
+      closeTestimonial,
       currentYear: new Date().getFullYear(),
       isMobile,
+      modalCloseButton,
       moveTestimonial,
       playTestimonial,
       playingTestimonial,
