@@ -16,23 +16,40 @@ createApp({
         name: 'Gloria',
         image: 'assets/t-gloria.png',
         alt: 'Gloria, estudiante de la masterclass',
+        video: 'https://staging7.paolaalban.com/wp-content/uploads/2026/11/Gloria.mp4',
         quote: '“Transformé mis ahorros en propiedades de remate y multipliqué mi dinero con la asesoría correcta.”'
       },
       {
         name: 'Javier',
         image: 'assets/t-javier.png',
         alt: 'Javier, estudiante de la masterclass',
+        video: 'https://staging7.paolaalban.com/wp-content/uploads/2026/11/Javier.mp4',
         quote: '“Lo único que puedo decirles es que confíen, que la contacten, porque me ha dado muchísimos consejos y muy buenos.”'
       },
       {
         name: 'John',
         image: 'assets/t-john.png',
         alt: 'John, estudiante de la masterclass',
+        video: 'https://staging7.paolaalban.com/wp-content/uploads/2026/11/John.mp4',
         quote: '“Tu masterclass me abrió los ojos a nuevos caminos para empezar a invertir con poco dinero.”'
+      },
+      {
+        name: 'Robin',
+        image: 'https://staging7.paolaalban.com/wp-content/uploads/2026/11/Robin.jpg',
+        alt: 'Robin, estudiante de la masterclass',
+        video: 'https://staging7.paolaalban.com/wp-content/uploads/2026/11/Robin.mp4'
       }
     ];
     const activeTestimonial = Vue.ref(0);
     const isMobile = Vue.ref(window.matchMedia('(max-width:760px)').matches);
+    const playingTestimonial = Vue.ref(null);
+    const testimonialVideo = Vue.ref(null);
+    const visibleTestimonials = Vue.computed(() => {
+      const visibleCount = isMobile.value ? 1 : 3;
+      return Array.from({ length: visibleCount }, (_, offset) =>
+        testimonials[(activeTestimonial.value + offset) % testimonials.length]
+      );
+    });
     let countdownTimer;
     let resizeQuery;
     let revealObserver;
@@ -48,6 +65,32 @@ createApp({
 
     function moveTestimonial(step) {
       activeTestimonial.value = (activeTestimonial.value + step + testimonials.length) % testimonials.length;
+      playingTestimonial.value = null;
+    }
+
+    function selectTestimonial(index) {
+      activeTestimonial.value = index;
+      playingTestimonial.value = null;
+    }
+
+    function playTestimonial(name) {
+      playingTestimonial.value = name;
+      Vue.nextTick(() => {
+        const video = Array.isArray(testimonialVideo.value)
+          ? testimonialVideo.value[0]
+          : testimonialVideo.value;
+        if (!video) return;
+        video.play().catch((error) => {
+          if (error && error.name === 'AbortError') return;
+          console.error(`Unable to play ${name}'s testimonial video.`, error);
+        });
+      });
+    }
+
+    function stopTestimonial(name) {
+      if (playingTestimonial.value === name) {
+        playingTestimonial.value = null;
+      }
     }
 
     function updateViewport(event) {
@@ -104,8 +147,14 @@ createApp({
       currentYear: new Date().getFullYear(),
       isMobile,
       moveTestimonial,
+      playTestimonial,
+      playingTestimonial,
+      selectTestimonial,
+      stopTestimonial,
+      testimonialVideo,
       testimonials,
-      time
+      time,
+      visibleTestimonials
     };
   }
 }).mount('#app');

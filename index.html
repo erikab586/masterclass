@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Masterclass · Invierte, Transforma y Gana | Paola Albán</title>
 <meta name="description" content="Masterclass en vivo con Paola Albán: aprende a convertir oportunidades inmobiliarias en fuentes de ingreso. 13 de febrero 2027 · 12 PM · 100% online por Zoom.">
+<link rel="icon" type="image/png" sizes="32x32" href="https://staging7.paolaalban.com/wp-content/uploads/2023/09/cropped-favicon3-32x32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="https://staging7.paolaalban.com/wp-content/uploads/2023/09/cropped-favicon3-192x192.png">
+<link rel="apple-touch-icon" href="https://staging7.paolaalban.com/wp-content/uploads/2023/09/cropped-favicon3-192x192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -157,36 +160,56 @@
     text-align:center;
   }
   .medios h2{font-size:clamp(24px,4.4vw,48px);margin-bottom:28px}
-  .medios img{margin-inline:auto;width:min(1200px,100%);opacity:.95}
+  .medios__stage{overflow:hidden}
+  .medios__track{
+    display:flex;width:200%;
+    animation:medios-scroll 32s linear infinite;
+  }
+  .medios__track img{
+    display:block;flex:0 0 50%;width:50%;max-width:none;opacity:.95;
+  }
+  .medios__stage:hover .medios__track{animation-play-state:paused}
+  @keyframes medios-scroll{to{transform:translateX(-50%)}}
+  .medios__still{display:none;margin-inline:auto;width:min(1200px,100%);opacity:.95}
 
   /* ============ 4 · FECHA Y HORA ============ */
   .fecha{
     position:relative;
     display:grid;
-    grid-template-columns:minmax(0,300px) 1fr minmax(0,300px);
+    grid-template-columns:1fr;
     align-items:stretch;
     background:#070707;
     min-height:clamp(420px,52vw,560px);
     overflow:hidden;
   }
-  .fecha__side{position:relative;overflow:hidden}
-  .fecha__side img{width:100%;height:100%;object-fit:cover;object-position:center}
+  .fecha::before,.fecha::after{
+    content:"";position:absolute;left:0;right:0;height:1px;
+    background:rgba(201,162,74,.85);z-index:2;pointer-events:none;
+  }
+  .fecha::before{top:0}
+  .fecha::after{bottom:0}
+  .fecha__side{
+    position:absolute;top:0;bottom:0;width:50%;z-index:0;overflow:hidden;
+  }
+  .fecha__side--l{left:0}
+  .fecha__side--r{right:0}
+  .fecha__side img{
+    width:100%;height:100%;object-fit:cover;object-position:center;
+    transition:opacity 700ms ease,transform 700ms cubic-bezier(.2,.7,.2,1);
+  }
   .fecha__side--l img{object-position:left center}
   .fecha__side--r img{object-position:right center}
   .fecha__center{
-    position:relative;
+    position:relative;z-index:1;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     gap:6px;
+    margin-block:1px;
     padding:40px 20px;
     text-align:center;
-    background:radial-gradient(ellipse 70% 80% at 50% 50%, rgba(120,85,20,.20), rgba(0,0,0,0) 72%);
+    background:
+      radial-gradient(ellipse 70% 80% at 50% 50%,rgba(120,85,20,.2),transparent 72%),
+      linear-gradient(90deg,rgba(0,0,0,.2),rgba(0,0,0,.62) 24%,rgba(0,0,0,.76) 50%,rgba(0,0,0,.62) 76%,rgba(0,0,0,.2));
   }
-  .fecha__center::before,.fecha__center::after{
-    content:"";position:absolute;top:0;bottom:0;width:34%;
-    pointer-events:none;
-  }
-  .fecha__center::before{left:0;background:linear-gradient(90deg,#070707,transparent)}
-  .fecha__center::after{right:0;background:linear-gradient(270deg,#070707,transparent)}
   .fecha__kicker{
     text-transform:uppercase;letter-spacing:.36em;font-size:clamp(12px,1.5vw,19px);
     color:#e9c86a;font-weight:400;
@@ -333,15 +356,42 @@
   .plan li .tick{color:#4c4c4c;font-size:1.15em;line-height:1}
   .plan--dark li .tick{color:#e8c25c}
   .plan__foot{margin-top:auto}
-  .plan--light{
-    background:linear-gradient(180deg,#f7f7f7,#e9e9e9);
-    border:2px solid #dcdcdc;
-    color:#111;
-    box-shadow:0 20px 50px rgba(0,0,0,.55);
+  .plan--interactive{
+    background:linear-gradient(180deg,#100f0d,#0a0a0a);
+    border:1px solid var(--gold-line);
+    color:#ededed;
+    box-shadow:0 0 0 1px rgba(201,162,74,.25),0 24px 60px rgba(0,0,0,.7);
   }
-  .plan--light h3{color:#0d0d0d}
-  .plan--light .plan__price{color:#0d0d0d}
-  .plan--light .plan__lead{color:#2a2a2a}
+  .plan--interactive h3{
+    background:var(--grad-gold);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .plan--interactive .plan__price{color:#fff}
+  .plan--interactive li{border-top-color:rgba(201,162,74,.28)}
+  .plan--interactive li .tick{color:#e8c25c}
+  .plan--interactive:hover,
+  .plan--interactive:focus-within,
+  .plan--interactive:active{
+    background:linear-gradient(180deg,#f7f7f7,#e9e9e9);
+    border-color:#dcdcdc;
+    color:#111;
+  }
+  .plan--interactive:hover h3,
+  .plan--interactive:focus-within h3,
+  .plan--interactive:active h3{
+    background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#0d0d0d;
+  }
+  .plan--interactive:hover .plan__price,
+  .plan--interactive:focus-within .plan__price,
+  .plan--interactive:active .plan__price{color:#0d0d0d}
+  .plan--interactive:hover .plan__lead,
+  .plan--interactive:focus-within .plan__lead,
+  .plan--interactive:active .plan__lead{color:#2a2a2a}
+  .plan--interactive:hover li,
+  .plan--interactive:focus-within li,
+  .plan--interactive:active li{border-top-color:rgba(0,0,0,.18)}
+  .plan--interactive:hover li .tick,
+  .plan--interactive:focus-within li .tick,
+  .plan--interactive:active li .tick{color:#4c4c4c}
   .plan--dark{
     background:linear-gradient(180deg,#100f0d,#0a0a0a);
     border:1px solid var(--gold-line);
@@ -356,22 +406,52 @@
   .plan--dark li .tick{color:#e8c25c}
 
   /* ============ 9 · VIDEO ============ */
+  .gold-flare{
+    position:relative;isolation:isolate;overflow:hidden;
+  }
+  .gold-flare::before,.gold-flare::after{
+    content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  }
+  .gold-flare::before{
+    background:
+      radial-gradient(ellipse 42% 75% at 0% 50%,rgba(151,102,23,.2),transparent 78%),
+      radial-gradient(ellipse 42% 75% at 100% 50%,rgba(151,102,23,.17),transparent 78%),
+      linear-gradient(114deg,transparent 12%,rgba(224,175,69,.09) 15%,transparent 20%),
+      linear-gradient(246deg,transparent 78%,rgba(224,175,69,.08) 82%,transparent 87%);
+  }
+  .gold-flare::after{
+    opacity:.7;
+    background:
+      radial-gradient(circle at 14% 28%,rgba(255,239,190,.9) 0 1px,transparent 4px),
+      linear-gradient(90deg,transparent,rgba(255,230,166,.62),transparent) 14% 28%/32px 1px no-repeat,
+      linear-gradient(0deg,transparent,rgba(255,230,166,.62),transparent) 14% 28%/1px 32px no-repeat,
+      radial-gradient(circle at 86% 34%,rgba(255,239,190,.8) 0 1px,transparent 4px),
+      linear-gradient(90deg,transparent,rgba(255,230,166,.56),transparent) 86% 34%/28px 1px no-repeat,
+      linear-gradient(0deg,transparent,rgba(255,230,166,.56),transparent) 86% 34%/1px 28px no-repeat,
+      radial-gradient(circle at 72% 76%,rgba(255,239,190,.72) 0 1px,transparent 4px),
+      linear-gradient(90deg,transparent,rgba(255,230,166,.48),transparent) 72% 76%/24px 1px no-repeat,
+      linear-gradient(0deg,transparent,rgba(255,230,166,.48),transparent) 72% 76%/1px 24px no-repeat;
+  }
+  .gold-flare>.wrap{position:relative;z-index:1}
   .video-sec{
-    background:#060606;padding:52px 0 60px;text-align:center;
+    background:radial-gradient(ellipse 65% 85% at 50% 35%,rgba(118,79,16,.14),transparent 78%),#060606;
+    padding:52px 0 60px;text-align:center;
   }
   .video-sec h2{
     font-size:clamp(26px,4.4vw,50px);margin-bottom:26px;
   }
   .video-sec h2 span{display:block;color:#fff}
   .video-frame{
+    display:block;
     width:min(660px,100%);aspect-ratio:16/9;margin-inline:auto;
     border-radius:6px;overflow:hidden;
-    border:1px solid rgba(201,162,74,.55);
-    background:#101010;
+    border:1px solid transparent;
+    background:linear-gradient(#101010,#101010) padding-box,
+               linear-gradient(90deg,#bf953f 0%,#fcf6ba 25%,#b38728 50%,#fbf5b7 75%,#aa771c 100%) border-box;
     box-shadow:0 24px 60px rgba(0,0,0,.7);
-    position:relative;cursor:pointer;
+    position:relative;
   }
-  .video-frame iframe{width:100%;height:100%;border:0}
+  .video-frame iframe{display:block;width:100%;height:100%;border:0}
   .video-frame__ph{
     position:absolute;inset:0;display:flex;flex-direction:column;
     align-items:center;justify-content:center;gap:20px;
@@ -470,18 +550,30 @@
     display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
     gap:clamp(14px,2.6vw,40px);
     overflow:hidden;
+    animation:testi-slide-in 280ms ease;
   }
-  .testi__card{text-align:center;padding:6px 4px 0}
+  @keyframes testi-slide-in{from{opacity:.65;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+  .testi__card{text-align:center;padding:6px 4px 0;min-width:0}
   .testi__ava{
     position:relative;width:clamp(120px,16vw,172px);aspect-ratio:1;margin:0 auto 16px;
     border-radius:50%;
-    padding:4px;
+    padding:4px;overflow:hidden;
     background:linear-gradient(180deg,#ffe08a,#c8912a);
     box-shadow:0 0 34px rgba(233,182,64,.35);
   }
-  .testi__ava img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .testi__play-button{
+    position:absolute;inset:4px;
+    border:0;border-radius:50%;padding:0;overflow:hidden;
+    background:transparent;cursor:pointer;
+  }
+  .testi__play-button img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+  .testi__ava video{
+    position:absolute;inset:4px;width:auto;height:auto;
+    border-radius:50%;object-fit:cover;
+  }
   .testi__ava .play{
-    position:absolute;right:2px;bottom:2px;width:34px;height:34px;border-radius:50%;
+    position:absolute;left:50%;top:50%;width:42px;height:42px;
+    border-radius:50%;transform:translate(-50%,-50%);
     background:var(--grad-btn);display:grid;place-items:center;
     border:1px solid #ffe9a8;
   }
@@ -530,7 +622,7 @@
 
   /* ============ RESPONSIVE ============ */
   @media (max-width:960px){
-    .fecha{grid-template-columns:1fr;min-height:0}
+      .fecha{min-height:0}
     .fecha__side{display:none}
     .fecha__center{padding:52px 22px}
     .porque__grid{grid-template-columns:1fr;gap:0}
@@ -548,11 +640,9 @@
     body{font-size:16px}
     .modulos__grid,.modulos__grid--single{grid-template-columns:1fr}
     .precios__grid{grid-template-columns:1fr}
-    .testi__row{grid-template-columns:1fr}
-    .testi__arrow{display:none}
-    .testi__track{grid-template-columns:1fr}
-    .testi__card{display:none}
-    .testi__card.is-active{display:block}
+    .testi__row{grid-template-columns:40px minmax(0,1fr) 40px;gap:8px}
+    .testi__arrow{display:grid;width:40px;height:40px}
+    .testi__track{grid-template-columns:minmax(0,1fr)}
     .testi__card p{min-height:0}
     .btn{padding:14px 28px}
     .fecha__center{padding:44px 18px}
@@ -589,7 +679,13 @@
 <section class="medios">
   <div class="wrap">
     <h2 class="gold-text">Reconocida en principales medios</h2>
-    <img src="assets/logos.png" alt="Visión Latina, Hoy Día, Despierta América, Mega TV y Telemundo">
+    <div class="medios__stage" role="region" aria-label="Medios de comunicación">
+      <div class="medios__track">
+        <img src="assets/logos.png" alt="Visión Latina, Hoy Día, Despierta América, Mega TV y Telemundo">
+        <img src="assets/logos.png" alt="" aria-hidden="true">
+      </div>
+    </div>
+    <img class="medios__still" src="assets/logos.png" alt="Visión Latina, Hoy Día, Despierta América, Mega TV y Telemundo">
   </div>
 </section>
 
@@ -613,7 +709,7 @@
   <div class="wrap">
     <div class="porque__grid">
       <div class="porque__photo">
-        <img src="assets/paola-c.png" alt="Paola Albán">
+        <img src="assets/paola-portrait.webp" alt="Paola Albán">
       </div>
       <h2>
         <span class="l1 gold-text">¿Por qué aprender</span>
@@ -659,7 +755,7 @@
 <section class="precios" id="entradas">
   <div class="wrap">
     <div class="precios__grid">
-      <article class="plan plan--light">
+      <article class="plan plan--interactive">
         <h3>Masterclass General</h3>
         <p class="plan__lead">Acceso a la masterclass en línea mediante Zoom</p>
         <p class="plan__price">$99<sup>.00</sup></p>
@@ -673,7 +769,7 @@
         </div>
       </article>
 
-      <article class="plan plan--dark">
+      <article class="plan plan--dark plan--interactive">
         <h3>Masterclass VIP</h3>
         <p class="plan__lead">Todo lo que incluye el ticket general más estos beneficios:</p>
         <p class="plan__price">$399<sup>.00</sup></p>
@@ -692,23 +788,26 @@
 </section>
 
 <!-- ============ 9 · VIDEO ============ -->
-<section class="video-sec">
+<section class="video-sec gold-flare">
   <div class="wrap">
     <h2>
       <span class="gold-text">No necesitas ser rico</span>
       <span>para empezar a invertir</span>
     </h2>
-    <a class="video-frame" href="https://www.youtube.com/@paolaalbanusa" target="_blank" rel="noopener noreferrer" aria-label="Visitar el canal oficial de Paola Albán en YouTube">
-      <div class="video-frame__ph">
-        <span class="video-frame__play" aria-hidden="true"></span>
-        <span>Visita el canal oficial</span>
-      </div>
-    </a>
+    <div class="video-frame">
+      <iframe
+        src="https://www.youtube.com/embed/xkSCXBMwuV4"
+        title="Video de YouTube de Paola Albán"
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen></iframe>
+    </div>
   </div>
 </section>
 
 <!-- ============ 10 · STATS ============ -->
-<section class="stats">
+<section class="stats gold-flare">
   <div class="wrap">
     <div class="stats__inner">
       <div class="stats__copy">
@@ -725,7 +824,7 @@
         </div>
       </div>
       <div class="stats__photo">
-        <img src="assets/paola-b.png" alt="Paola Albán">
+        <img src="assets/paola-cutout.png" alt="Paola Albán">
       </div>
     </div>
   </div>
@@ -735,7 +834,7 @@
 </section>
 
 <!-- ============ 11 · APRENDERÁS ============ -->
-<section class="learn">
+<section class="learn gold-flare">
   <div class="wrap">
     <div class="learn__head">
       <h2>
@@ -743,7 +842,7 @@
         <span class="gold-text">aprenderás:</span>
       </h2>
       <div class="learn__photo">
-        <img src="assets/paola-a.png" alt="Paola Albán">
+        <img src="assets/paola-stage.png" alt="Paola Albán">
       </div>
     </div>
     <div class="learn__grid">
@@ -814,13 +913,33 @@
         <svg viewBox="0 0 24 24"><path d="M15.5 3.5 7 12l8.5 8.5 1.4-1.4L9.8 12l7.1-7.1z"/></svg>
       </button>
 
-      <div class="testi__track" id="track">
-        <article class="testi__card" v-for="(testimonial, index) in testimonials" :key="testimonial.name" :class="{ 'is-active': activeTestimonial === index }" v-show="!isMobile || activeTestimonial === index">
+      <div class="testi__track" id="track" :key="activeTestimonial">
+        <article class="testi__card" v-for="testimonial in visibleTestimonials" :key="testimonial.name">
           <div class="testi__ava">
-            <img :src="testimonial.image" :alt="testimonial.alt">
+            <video
+              v-if="playingTestimonial === testimonial.name"
+              ref="testimonialVideo"
+              :src="testimonial.video"
+              :poster="testimonial.image"
+              controls
+              autoplay
+              playsinline
+              preload="metadata"
+              controlslist="nodownload"
+              :aria-label="'Video de ' + testimonial.name"
+              @ended="stopTestimonial(testimonial.name)"></video>
+            <button
+              v-else
+              class="testi__play-button"
+              type="button"
+              :aria-label="'Reproducir testimonio en video de ' + testimonial.name"
+              @click="playTestimonial(testimonial.name)">
+              <img :src="testimonial.image" alt="">
+              <span class="play" aria-hidden="true"></span>
+            </button>
           </div>
           <h3>{{ testimonial.name }}</h3>
-          <p>{{ testimonial.quote }}</p>
+          <p v-if="testimonial.quote">{{ testimonial.quote }}</p>
           <span class="testi__label">Experiencia compartida</span>
         </article>
       </div>
@@ -830,7 +949,7 @@
       </button>
     </div>
     <div class="testi__dots" id="dots">
-      <button v-for="(testimonial, index) in testimonials" :key="testimonial.name" type="button" :aria-label="'Ver testimonio ' + (index + 1)" :aria-current="activeTestimonial === index" @click="activeTestimonial = index"></button>
+      <button v-for="(testimonial, index) in testimonials" :key="testimonial.name" type="button" :aria-label="'Ver testimonio ' + (index + 1)" :aria-current="activeTestimonial === index" @click="selectTestimonial(index)"></button>
     </div>
   </div>
 </section>
